@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <meta name="description" content="Stay inside the match. Follow every ball, make your call and talk cricket on Krikbuzz Live." />
+  <title>Krikbuzz Live — Match Centre</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/match-engine.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Krikbuzz Live home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-type">krikbuzz<span>LIVE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#match">Match centre</a>
+        <a class="nav-link" href="#commentary">Commentary</a>
+        <a class="nav-link" href="#predictions">Fan zone</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-button" aria-label="Search matches" title="Search matches"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
+        <button class="profile-button" aria-label="Your profile">M</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="eyebrow-row" aria-label="Current competition">
+      <div class="crumb"><span class="crumb-dot"></span> INDIAN PREMIER LEAGUE <span class="crumb-slash">/</span> MATCH 38</div>
+      <div class="demo-note"><span class="demo-icon">↻</span> LIVE DEMO <span class="demo-divider">·</span> BALL EVERY 3 SEC</div>
+    </section>
+
+    <section id="match" class="match-card" aria-labelledby="match-title">
+      <div class="match-card-top">
+        <div class="match-status"><span class="live-pulse"></span><span>LIVE</span><span class="status-divider">/</span><span class="match-title-copy" id="match-title">NIGHT MATCH · MUMBAI</span></div>
+        <button class="match-more" aria-label="More match options">···</button>
+      </div>
+      <div class="match-card-main">
+        <article class="team-block team-left">
+          <div class="team-identity"><div class="team-badge badge-mi">MI</div><div><span class="team-name">Mumbai Indians</span><span class="team-short">MUMBAI</span></div></div>
+          <div class="team-score"><strong>186<span>/4</span></strong><span class="team-overs">20.0 OVERS</span></div>
+          <div class="innings-note">1ST INNINGS <span>·</span> BAT FIRST</div>
+        </article>
+        <div class="versus-mark" aria-hidden="true"><span>VS</span><i></i></div>
+        <article class="team-block team-right">
+          <div class="team-identity"><div class="team-badge badge-csk">CSK</div><div><span class="team-name">Chennai Super Kings</span><span class="team-short">CHENNAI</span></div></div>
+          <div class="team-score"><strong id="current-score">157<span>/4</span></strong><span class="team-overs"><span id="current-overs">18.0</span> OVERS</span></div>
+          <div class="innings-note">2ND INNINGS <span>·</span> CHASING 187</div>
+        </article>
+        <div class="score-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ball-art"><span></span></div><div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✳</div></div>
+      </div>
+      <div class="match-card-footer">
+        <div class="chase-copy"><span id="chase-label">CHENNAI NEED</span> <strong id="runs-needed">30</strong> <span>OFF</span> <strong id="balls-left">12</strong> <span>BALLS</span></div>
+        <div class="required-rate"><span>REQUIRED RATE</span><strong id="required-rate">15.00</strong></div>
+        <div class="match-ground"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14s5-4.2 5-8A5 5 0 0 0 3 6c0 3.8 5 8 5 8Z"></path><circle cx="8" cy="6" r="1.6"></circle></svg> WANKHEDE STADIUM, MUMBAI</div>
+      </div>
+    </section>
+
+    <section class="insight-strip" aria-label="Match momentum">
+      <div class="strip-label"><span class="strip-spark">✳</span><span>MOMENTUM<br/>METER</span></div>
+      <div class="momentum-main"><div class="momentum-teams"><span class="momentum-team mi-color">MI <b id="mi-percent">38%</b></span><span class="momentum-team csk-color"><b id="csk-percent">62%</b> CSK</span></div><div class="momentum-track"><span class="mi-fill"></span><span class="csk-fill"></span><i></i></div></div>
+      <p class="momentum-caption" id="momentum-caption">Chennai have the edge, but this one’s still alive.</p>
+      <div class="strip-live"><span class="live-pulse"></span> UPDATING LIVE</div>
+    </section>
+
+    <div class="content-layout">
+      <section class="primary-column" id="commentary">
+        <div class="section-heading">
+          <div><div class="section-kicker">THE MATCH, AS IT HAPPENS</div><h1>Stay in the <em>moment.</em></h1></div>
+          <button class="share-button" id="share-button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 10.5v5A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-5"></path></svg><span>Share match</span></button>
+        </div>
+        <div class="feed-card">
+          <div class="feed-tabs" role="tablist" aria-label="Match information">
+            <button class="feed-tab active" role="tab" aria-selected="true" data-view="commentary">Commentary <span class="tab-live"></span></button>
+            <button class="feed-tab" role="tab" aria-selected="false" data-view="scorecard">Scorecard</button>
+            <button class="feed-tab" role="tab" aria-selected="false" data-view="overs">This over</button>
+          </div>
+          <div id="commentary-view" class="feed-view">
+            <div class="over-heading"><div><span class="over-chip">18TH OVER</span><span class="bowler-name">Jasprit Bumrah to bowl</span></div><span class="over-total" id="over-total">8 <small>RUNS</small></span></div>
+            <div class="over-balls" id="over-balls" aria-label="Last over"><span class="ball-dot dot-single">1</span><span class="ball-dot dot-dot">·</span><span class="ball-dot dot-four">4</span><span class="ball-dot dot-single">1</span><span class="ball-dot dot-single">1</span><span class="ball-dot dot-single">1</span></div>
+            <div class="commentary-list" id="commentary-list" aria-live="polite">
+              <article class="commentary-item latest-event"><div class="event-marker"><span class="marker-ball">1</span><span class="event-line"></span></div><div class="event-copy"><div class="event-meta"><strong>18.0</strong><span>•</span><span>Jasprit Bumrah</span><span class="new-label">LATEST</span></div><p>Good length on middle, worked into the leg side. Just the single — Chennai keep the strike moving.</p></div></article>
+              <article class="commentary-item"><div class="event-marker"><span class="marker-ball marker-four">4</span><span class="event-line"></span></div><div class="event-copy"><div class="event-meta"><strong>17.6</strong><span>•</span><span>Jasprit Bumrah</span></div><p>Cracked through cover! Ruturaj opens the face and finds the gap. That races away.</p></div></article>
+              <article class="commentary-item"><div class="event-marker"><span class="marker-ball">1</span><span class="event-line"></span></div><div class="event-copy"><div class="event-meta"><strong>17.5</strong><span>•</span><span>Jasprit Bumrah</span></div><p>Smart cricket. Dube nudges it wide of long-on and they come back for one.</p></div></article>
+              <article class="commentary-item"><div class="event-marker"><span class="marker-ball marker-dot">·</span><span class="event-line"></span></div><div class="event-copy"><div class="event-meta"><strong>17.4</strong><span>•</span><span>Jasprit Bumrah</span></div><p>Excellent change of pace. Dube swings early and misses. Dot ball under pressure.</p></div></article>
+            </div>
+            <div class="feed-footer"><span><i class="live-pulse"></i> AUTO-UPDATES EVERY 3 SECONDS</span><button id="catch-up">↓ &nbsp;Latest ball</button></div>
+          </div>
+          <div id="scorecard-view" class="feed-view hidden-view">
+            <div class="scorecard-header"><span>CHENNAI SUPER KINGS <b>157/4</b></span><span>18.0 / 20 OVERS</span></div>
+            <div class="table-scroll"><table class="score-table"><thead><tr><th>BATTER</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody><tr><td>Ruturaj Gaikwad <small>on strike</small></td><td>68</td><td>39</td><td>6</td><td>3</td><td>174.36</td></tr><tr><td>Shivam Dube</td><td>25</td><td>12</td><td>1</td><td>2</td><td>208.33</td></tr></tbody></table></div>
+            <div class="scorecard-header bowling-header"><span>MUMBAI INDIANS <b>BOWLING</b></span><span>ECON</span></div>
+            <div class="table-scroll"><table class="score-table"><thead><tr><th>BOWLER</th><th>O</th><th>R</th><th>W</th><th>ECON</th></tr></thead><tbody><tr><td>Jasprit Bumrah</td><td>3.0</td><td>24</td><td>1</td><td>8.00</td></tr><tr><td>Hardik Pandya</td><td>3.0</td><td>31</td><td>1</td><td>10.33</td></tr></tbody></table></div>
+          </div>
+          <div id="overs-view" class="feed-view hidden-view">
+            <div class="overs-title"><span>RECENT OVERS</span><span>RUNS BY BALL</span></div>
+            <div class="over-row"><strong>18</strong><div class="over-row-balls" id="overs-current"><span>1</span><span>·</span><span>4</span><span>1</span><span>1</span><span>·</span></div><b>8</b></div>
+            <div class="over-row"><strong>17</strong><div class="over-row-balls"><span>1</span><span>1</span><span>2</span><span>·</span><span>4</span><span>1</span></div><b>9</b></div>
+            <div class="over-row"><strong>16</strong><div class="over-row-balls"><span>4</span><span>1</span><span>1</span><span>6</span><span>·</span><span>1</span></div><b>13</b></div>
+            <div class="over-legend"><span>· DOT BALL</span><span class="legend-four">4 BOUNDARY</span><span class="legend-six">6 MAXIMUM</span></div>
+          </div>
+        </div>
+
+        <section class="ask-card" id="ask-match">
+          <div class="ask-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 14.2 9.8 21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"></path><path d="m19 3 .7 2.3L22 6l-2.3.7L19 9l-.7-2.3L16 6l2.3-.7L19 3Z"></path></svg></div>
+          <div class="ask-content"><div class="section-kicker">YOUR PERSONAL MATCH ANALYST</div><h2>Ask the <em>match.</em></h2><p>One question. All the live context.</p>
+            <div class="suggested-questions"><button class="suggestion">Who’s looking dangerous?</button><button class="suggestion">What does Chennai need?</button><button class="suggestion">Can Mumbai defend this?</button></div>
+            <form id="ask-form" class="ask-form"><label class="sr-only" for="ask-input">Ask a question about the match</label><input id="ask-input" type="text" placeholder="Ask anything about this match…" maxlength="180" /><button type="submit" aria-label="Ask question"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 14-7-4 14-3.3-5.7L3 10Zm6.7 1.3L17 3"></path></svg></button></form>
+            <div class="ask-answer" id="ask-answer" aria-live="polite" hidden></div>
+          </div>
+          <div class="ask-side-note">MATCH<br/>AWARE AI <span>✳</span></div>
+        </section>
+      </section>
+
+      <aside class="sidebar" aria-label="Fan zone">
+        <section class="widget prediction-widget" id="predictions">
+          <div class="widget-header"><div><div class="section-kicker">YOUR CALL</div><h2>Who takes it?</h2></div><span class="prediction-spark">✳</span></div>
+          <p class="widget-subtitle">The crowd’s read, right now.</p>
+          <div class="prediction-options" id="prediction-options">
+            <button class="prediction-option" data-team="MI"><span class="poll-team"><i class="poll-badge poll-mi">MI</i><span>Mumbai</span></span><span class="poll-percent" id="poll-mi-percent">38%</span><span class="poll-bar"><i id="poll-mi-bar" style="width:38%"></i></span></button>
+            <button class="prediction-option chosen" data-team="CSK"><span class="poll-team"><i class="poll-badge poll-csk">CSK</i><span>Chennai</span></span><span class="poll-percent" id="poll-csk-percent">62%</span><span class="poll-bar"><i id="poll-csk-bar" style="width:62%"></i></span></button>
+          </div>
+          <div class="poll-foot"><span id="vote-count">2,481 fans have called it</span><span class="your-vote" id="your-vote">YOUR PICK <b>CSK</b></span></div>
+        </section>
+
+        <section class="widget leaderboard-widget" id="leaderboard">
+          <div class="widget-header"><div><div class="section-kicker">PREDICT · PROVE · REPEAT</div><h2>Fan leaderboard</h2></div><button class="more-link" id="leaderboard-toggle">THIS MATCH <span>⌄</span></button></div>
+          <div class="leader-list" id="leader-list">
+            <div class="leader-row"><span class="leader-rank rank-gold">01</span><span class="leader-avatar avatar-amber">AR</span><span class="leader-name">Arjun R.</span><span class="leader-points">2,840 <small>PTS</small></span></div>
+            <div class="leader-row"><span class="leader-rank">02</span><span class="leader-avatar avatar-lavender">SK</span><span class="leader-name">Sneha K.</span><span class="leader-points">2,610 <small>PTS</small></span></div>
+            <div class="leader-row"><span class="leader-rank">03</span><span class="leader-avatar avatar-mint">VK</span><span class="leader-name">Vikram K.</span><span class="leader-points">2,455 <small>PTS</small></span></div>
+          </div>
+          <button class="leader-cta" id="leader-cta">MAKE A PREDICTION <span>↗</span></button>
+        </section>
+
+        <section class="widget chat-widget" id="fan-chat">
+          <div class="widget-header"><div><div class="section-kicker">THE STANDS ARE OPEN</div><h2>Fan chat <span class="chat-online"><i></i> 248</span></h2></div><button class="chat-settings" aria-label="Chat options">···</button></div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="chat-message"><span class="chat-avatar chat-avatar-coral">RK</span><div class="chat-bubble"><div><strong>Rahul K.</strong><time>18:02</time></div><p>Those last two overs are going to be wild.</p></div></div>
+            <div class="chat-message"><span class="chat-avatar chat-avatar-blue">PS</span><div class="chat-bubble"><div><strong>Priya S.</strong><time>18:03</time></div><p>Need one big over. Come on, Dube!</p></div></div>
+            <div class="chat-message own-message"><span class="chat-avatar chat-avatar-dark">You</span><div class="chat-bubble"><div><strong>Stadium regular</strong><time>18:04</time></div><p>30 off 12. We’ve seen crazier.</p></div></div>
+          </div>
+          <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input">Write a chat message</label><input id="chat-input" type="text" placeholder="Say something cricket…" maxlength="180"/><button type="submit" aria-label="Send chat message"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 10 14-7-4 14-3.3-5.7L3 10Zm6.7 1.3L17 3"></path></svg></button></form>
+          <div class="chat-note"><span>Be kind. Let the cricket do the talking.</span><span>↗ COMMUNITY GUIDELINES</span></div>
+        </section>
+        <div class="sidebar-caption"><span class="brand-mini"><span></span></span><span>CRICKET'S BETTER<br/>WHEN WE'RE IN IT TOGETHER.</span></div>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>© 2025 KRIKBUZZ LIVE</span><span>BUILT FOR THE LOVE OF EVERY BALL <i>✳</i></span><button id="back-top">BACK TO TOP ↑</button></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+            <div class="over-row"><strong>18</strong><div class="over-row-balls" id="overs-current"><span>1</span><span>·</span><span>4</span><span>1</span><span>1</span><span>1</span></div><b>8</b></div>
